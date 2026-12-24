@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger ERP Lite — Modular MERN ERP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23405b53'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23d5a42c' text-anchor='middle'>L</text></svg>">
+<style>{{FONTS}}</style>
+<style>{{CSS}}</style>
+</head>
+<body class="auth-lock">
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="goo" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="blur"/>
+    <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 17 -6.5"/>
+  </filter>
+  <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5A8.5 8.5 0 1 1 6 16.7"/><path d="M3 5v5.5h5.5"/><path d="M12 8v4.4l3 1.8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15z"/><path d="M9.8 21a2.4 2.4 0 0 0 4.4 0"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.6 20.5v-6h4.8v6"/></symbol>
+  <symbol id="i-sales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5.5 13.4H11L10 21l7.7-10.6H12z"/></symbol>
+  <symbol id="i-purchase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a1.6 1.6 0 0 1-1.6 1.5H7.8A1.6 1.6 0 0 1 6.2 19z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-inventory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.2v9.6L12 21l8.2-4.2V7.2z"/><path d="M3.8 7.2 12 11.5l8.2-4.3M12 11.5V21"/></symbol>
+  <symbol id="i-accounting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20V11M12 20V5M17 20v-6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.6 2.5 5.3 5.8.8-4.3 4 1.1 5.7L12 16.6l-5.1 2.8L8 13.7l-4.3-4 5.8-.8z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3-3M17 16H6l3 3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M3.5 10.5h17M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2a7.4 7.4 0 0 1 14.4 0"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 5 5 5-5M7 10l5-5 5 5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M3.3 12H5.5M18.5 12h2.2M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 4.5L12 12 3.5 7.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.8 12 21.3l8.5-4.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4M12 16.8v.2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="6" width="17.6" height="13" rx="3.2"/><path d="M3.2 10.5h17.6M16.6 15h1.2"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5.5" ry="2.6"/><path d="M3.5 7v4c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6V7"/><path d="M9 13.6v3.2c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6V9.6c0-1.4-2.5-2.6-5.5-2.6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h2.2l2.4 10.2h10L20 8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M3.5 11.5h17M8 7.5V4.5h8v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15 5-5 3.5 3.5L20 6"/><path d="M15 6h5v5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8L18.5 8v12.5H6z"/><path d="M13.5 3.5V8h5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h10v9H3zM13 10h4l3 3v2.5h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></symbol>
+</defs>
+</svg>
+
+
+<!-- ================= LOGIN / RBAC ================= -->
+<section class="auth" id="auth" aria-label="Sign in">
+  <div class="auth-bg" aria-hidden="true">
+    <div class="auth-map"></div>
+  </div>
+
+  <div class="auth-wrap">
+    <section class="auth-brand">
+      <svg class="auth-arc" viewBox="0 0 700 320" preserveAspectRatio="none" aria-hidden="true">
+        <path class="arc" d="M40 250 C 200 90, 460 70, 690 170"/>
+        <circle class="ping p1" cx="40" cy="250" r="5"/>
+        <circle class="ping p2" cx="690" cy="170" r="5"/>
+      </svg>
+      <div class="auth-brandmap" aria-hidden="true"></div>
+      <div class="auth-mark"><b>LEDGER</b><span>ERP Lite</span></div>
+      <h1 class="auth-h1">Sign in to your<br><em>workspace</em></h1>
+      <p class="auth-sub">Sales · Purchase · Inventory · Accounting — one modular monorepo with role-based access, Redis-cached reports and consolidated figures across every module.</p>
+
+      <ul class="auth-flow">
+        <li><i>1</i>Login &amp; RBAC check</li>
+        <li><i>2</i>Sales order</li>
+        <li><i>3</i>Stock reduced</li>
+        <li><i>4</i>PO for low stock</li>
+        <li><i>5</i>Goods received</li>
+        <li><i>6</i>Entries posted</li>
+        <li><i>7</i>Redis cache</li>
+        <li><i>8</i>Consolidated reports</li>
+      </ul>
+
+      <div class="auth-foot">
+        <span>Project 5 of 13 · MERN Stack · Ledger Family</span>
+        <span>MongoDB · Express · React · Node · Redis</span>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="auth-head">
+          <span class="kicker">Welcome back</span>
+          <h2>Log in</h2>
+          <p>Pick a role — the app unlocks only those modules.</p>
+        </div>
+
+        <label class="fo-field">
+          <span>Work email</span>
+          <input class="fo-input" id="lgEmail" type="email" autocomplete="username" value="haroon@ledgererp.app" required>
+        </label>
+
+        <label class="fo-field">
+          <span>Password</span>
+          <input class="fo-input" id="lgPass" type="password" autocomplete="current-password" value="ledger2026" required>
+        </label>
+
+        <div class="fo-field">
+          <span>Role (RBAC)</span>
+          <div class="auth-roles" id="lgRoles">
+            <button type="button" class="auth-role active" data-role="Admin"><svg class="ico"><use href="#i-star"/></svg>Admin</button>
+            <button type="button" class="auth-role" data-role="Purchase User"><svg class="ico"><use href="#i-cart"/></svg>Purchase</button>
+            <button type="button" class="auth-role" data-role="Sales User"><svg class="ico"><use href="#i-sales"/></svg>Sales</button>
+            <button type="button" class="auth-role" data-role="Accountant"><svg class="ico"><use href="#i-accounting"/></svg>Accountant</button>
+          </div>
+          <p class="auth-note" id="lgPerms">Full access · 7 of 7 modules</p>
+        </div>
+
+        <label class="auth-check">
+          <input type="checkbox" id="lgRemember" checked>
+          <span>Keep me signed in on this device</span>
+        </label>
+
+        <p class="auth-err" id="lgErr" hidden></p>
+
+        <button class="pill-btn gold wide auth-submit" id="lgSubmit" type="submit">
+          <span>Sign in</span>
+        </button>
+
+        <p class="auth-hint">Demo build — any email works, password 4+ characters.</p>
+      </form>
+    </section>
+  </div>
+</section>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="rail">
+      <button class="rail-btn" title="Toggle panel" data-act="toggle-panel"><svg class="ico"><use href="#i-panel"/></svg></button>
+      <button class="rail-btn" title="Search" data-act="palette"><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="rail-btn" title="Activity" data-act="activity"><svg class="ico"><use href="#i-history"/></svg></button>
+      <button class="rail-btn bell" title="Notifications" data-act="bell"><svg class="ico"><use href="#i-bell"/></svg><i class="dot"></i></button>
+    </div>
+
+    <div class="profile">
+      <div class="avatar"><img src="{{AVATAR}}" alt="Muhammad Haroon"></div>
+      <div class="p-name">Muhammad Haroon</div>
+      <div class="p-mail">haroon@ledgererp.app</div>
+      <button class="p-badge" data-act="roles" title="Roles &amp; permissions"><svg class="ico"><use href="#i-star"/></svg>Admin 97%</button>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="dashboard"><svg class="ico"><use href="#i-home"/></svg><span>Dashboard</span></button>
+      <button class="nav-item" data-view="sales"><svg class="ico"><use href="#i-sales"/></svg><span>Sales</span></button>
+      <button class="nav-item" data-view="purchase"><svg class="ico"><use href="#i-purchase"/></svg><span>Purchase</span></button>
+      <button class="nav-item" data-view="inventory"><svg class="ico"><use href="#i-inventory"/></svg><span>Inventory</span></button>
+      <button class="nav-item" data-view="accounting"><svg class="ico"><use href="#i-accounting"/></svg><span>Accounting</span></button>
+      <button class="nav-item" data-view="reports"><svg class="ico"><use href="#i-reports"/></svg><span>Reports</span></button>
+      <button class="nav-item" data-view="settings"><svg class="ico"><use href="#i-settings"/></svg><span>Settings</span></button>
+    </nav>
+
+    <div class="team">
+      <div class="team-label">Team Circle</div>
+      <div class="team-avatars">
+        <span class="ta" style="--tint:#c9a04a">SN</span>
+        <span class="ta" style="--tint:#8aa89b">AK</span>
+        <span class="ta" style="--tint:#b98a5e">RH</span>
+        <button class="ta add" data-act="invite" title="Invite teammate"><svg class="ico"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+
+    <div class="side-map"><div class="map-dots"></div><svg class="side-arc" viewBox="0 0 240 80" preserveAspectRatio="none"><path d="M18 58 Q 78 8 150 34"/></svg></div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- ---------- QUICK BAR ---------- -->
+    <header class="quickbar">
+      <div class="qb-row">
+        <button class="field" id="fCustomer" data-act="pick-customer">
+          <svg class="ico"><use href="#i-pin"/></svg><span class="f-label">Customer</span><span class="f-value">All parties</span>
+        </button>
+        <button class="swap" id="fSwap" title="Swap direction" data-act="swap"><svg class="ico"><use href="#i-swap"/></svg></button>
+        <button class="field" id="fWarehouse" data-act="pick-warehouse">
+          <svg class="ico"><use href="#i-pin"/></svg><span class="f-label">Warehouse</span><span class="f-value">Lahore · WH-01</span>
+        </button>
+        <button class="field" id="fDate" data-act="pick-date">
+          <svg class="ico"><use href="#i-cal"/></svg><span class="f-value">18 Dec 2026</span>
+        </button>
+        <button class="field" id="fScope" data-act="pick-scope">
+          <svg class="ico"><use href="#i-user"/></svg><span class="f-value">2 warehouses</span>
+        </button>
+      </div>
+      <div class="qb-row two">
+        <div class="seg" data-seg="doc">
+          <button class="seg-item active" data-doc="sales">Sales</button>
+          <button class="seg-item" data-doc="purchase">Purchase</button>
+          <button class="seg-item" data-doc="inventory">Transfer</button>
+          <span class="seg-pill"></span>
+        </div>
+        <button class="field sm" id="fBasis" data-act="pick-basis">
+          <svg class="ico"><use href="#i-layers"/></svg><span class="f-value">Accrual</span><svg class="ico chev"><use href="#i-chev"/></svg>
+        </button>
+        <button class="pill-btn gold wide" id="goSearch" data-act="search">Search</button>
+      </div>
+    </header>
+
+    <!-- ---------- VIEWS ---------- -->
+    <div class="views" id="views">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section class="view active" data-view="dashboard">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-sub">Good morning, Haroon. Month-end close is in 18 days.</p>
+          </div>
+          <div class="head-actions">
+            <button class="pill-btn ghost" data-act="quick-entry"><svg class="ico"><use href="#i-plus"/></svg>Quick Entry</button>
+            <button class="pill-btn dark" data-act="new-invoice"><svg class="ico"><use href="#i-doc"/></svg>New Invoice</button>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- HERO -->
+          <article class="hero anim" style="--i:0">
+            <div class="hero-top">
+              <div class="kicker">Next bill due</div>
+              <div class="hero-partner"><svg class="ico"><use href="#i-sun"/></svg><span>Northvale Mills</span></div>
+            </div>
+
+            <div class="hero-route">
+              <div class="rt from">
+                <div class="ft">From</div>
+                <div class="code">LON</div>
+                <div class="city">London · 21:15</div>
+              </div>
+              <div class="rt mid">
+                <div class="big-num"><span data-count="18">0</span></div>
+                <div class="days">Days to due</div>
+              </div>
+              <div class="rt to">
+                <div class="ft">To</div>
+                <div class="code">KHI</div>
+                <div class="city">Karachi · 07:21</div>
+              </div>
+            </div>
+
+            <div class="hero-map">
+              <div class="map-dots"></div>
+              <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path class="trail" d="M47.5 25 Q 55 45 66.5 44"/>
+              </svg>
+              <span class="map-pin p1"></span>
+              <span class="map-pin p2"></span>
+              <span class="map-lab l1">London</span>
+              <span class="map-lab l2">Karachi</span>
+            </div>
+
+            <div class="hero-stats">
+              <div class="st"><div class="l">Date</div><div class="v">Sat 12 Dec</div></div>
+              <div class="st"><div class="l">Bill</div><div class="v">PB-2207</div></div>
+              <div class="st"><div class="l">Items</div><div class="v">06 lines · Ready</div></div>
+              <div class="st"><div class="l">Qty</div><div class="v">3,140 units</div></div>
+              <div class="st"><div class="l">Terms</div><div class="v">FOB London</div></div>
+              <div class="st"><div class="l">Ref</div><div class="v">INV-8821</div></div>
+            </div>
+
+            <div class="hero-foot">
+              <div class="steps">
+                <div class="step on"><i></i><span>Approved</span></div>
+                <div class="step"><i></i><span>Shipped <b>· 12 Dec</b></span></div>
+                <div class="step"><i></i><span>Received</span></div>
+                <div class="step"><i></i><span>Paid</span></div>
+              </div>
+              <button class="pill-btn gold sm" data-act="view-PB-2207">View bill +</button>
+            </div>
+          </article>
+
+          <!-- 2x2 CARDS -->
+          <div class="cards4">
+            <article class="card dark anim" style="--i:1">
+              <div class="card-label"><svg class="ico"><use href="#i-wallet"/></svg><span>Cash &amp; bank</span></div>
+              <div class="card-val" data-money="2485790">Rs 0</div>
+              <div class="card-chart" data-spark="[8,14,11,19,16,24,21,30,26,34,30,38]" data-fill="1"></div>
+              <div class="card-foot"><span>Ready to spend</span><a href="#" data-act="add-entry">Add entry</a></div>
+            </article>
+
+            <article class="card anim" style="--i:2">
+              <div class="card-label"><svg class="ico"><use href="#i-coins"/></svg><span>Revenue 2026</span></div>
+              <div class="card-val"><span data-count="32222" data-format="k">0</span></div>
+              <div class="card-chart" data-spark="[30,22,34,18,26,14,24,16,28,20,30,24]" data-fill="1" data-gold="1"></div>
+              <div class="card-foot"><span class="chip-up"><svg class="ico"><use href="#i-trend"/></svg>+24%</span><span>vs last year</span></div>
+            </article>
+
+            <article class="card anim" style="--i:3">
+              <div class="card-label"><svg class="ico"><use href="#i-cart"/></svg><span>Open orders</span></div>
+              <div class="card-val"><span data-count="17">0</span></div>
+              <div class="card-chart" data-spark="[12,26,18,30,22,34,26,38,30,42,34,44]" data-fill="1"></div>
+              <div class="card-foot"><span>12 since last week</span></div>
+            </article>
+
+            <article class="card anim" style="--i:4">
+              <div class="card-label"><svg class="ico"><use href="#i-box"/></svg><span>Stock value</span></div>
+              <div class="card-val"><span data-count="7.6" data-format="m">0</span></div>
+              <div class="card-chart" data-spark="[26,20,30,24,16,28,22,32,26,36,30,40]" data-fill="1"></div>
+              <div class="card-foot"><span>1,284 SKUs tracked</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SALES ===================== -->
+      <section class="view" data-view="sales">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title">Sales orders <span class="count" id="salesCount">(4)</span></h1>
+            <p class="page-sub" id="salesSub">Lahore → Karachi · FY 2026 · Sat 15 · 2 warehouses</p>
+          </div>
+          <div class="head-actions wrap">
+            <div class="seg small" data-seg="salesviews">
+              <button class="seg-item active" data-tab="orders">Orders</button>
+              <button class="seg-item" data-tab="invoices">Invoices</button>
+              <button class="seg-item" data-tab="alerts">Alerts</button>
+              <span class="seg-pill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-tools">
+          <button class="tool-link" data-act="clear"><svg class="ico"><use href="#i-close"/></svg>Clear filters</button>
+          <button class="pill-btn ghost sm" data-act="filter"><svg class="ico"><use href="#i-filter"/></svg>Filter</button>
+          <button class="pill-btn ghost sm" id="sortBtn" data-act="sort"><span>Sort: newest</span><svg class="ico"><use href="#i-chev"/></svg></button>
+        </div>
+
+        <div class="sales-grid">
+          <div class="list-card">
+            <div class="date-strip" id="dateStrip"></div>
+            <div class="rows" id="salesRows"></div>
+          </div>
+
+          <aside class="filter-card anim" style="--i:2">
+            <div class="fmin">
+              <div class="fmin-top">
+                <div><div class="ft">From</div><div class="code sm">LHE</div></div>
+                <div class="fmin-mid">All parties</div>
+                <div class="right"><div class="ft">To</div><div class="code sm">KHI</div></div>
+              </div>
+              <div class="fmap"><div class="map-dots"></div>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="trail" d="M33 42 Q 50 18 70 52"/></svg>
+                <span class="map-pin p1 small"></span><span class="map-pin p2 small"></span>
+                <span class="map-lab l1">London</span><span class="map-lab l2">Karachi</span>
+              </div>
+            </div>
+
+            <div class="chips" id="statusChips">
+              <button class="chip">Paid <b>10</b></button>
+              <button class="chip">Partial <b>8</b></button>
+              <button class="chip">Overdue <b>2</b></button>
+            </div>
+
+            <div class="range">
+              <div class="range-top"><span>Amount</span><span class="range-val" id="rangeVal">Rs 90k — Rs 1.29m</span></div>
+              <div class="range-track" id="rangeTrack">
+                <div class="range-fill"></div>
+                <button class="handle" data-h="lo" aria-label="Minimum"></button>
+                <button class="handle" data-h="hi" aria-label="Maximum"></button>
+              </div>
+              <div class="range-bounds"><span>Rs 90k</span><span>Rs 1.29m</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== PURCHASE ===================== -->
+      <section class="view" data-view="purchase">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title">Purchase orders <span class="count">(14)</span></h1>
+            <p class="page-sub">Supplier commitments · FY 2026 · Goods receipt pending on 3</p>
+          </div>
+          <div class="head-actions">
+            <button class="pill-btn ghost" data-act="export"><svg class="ico"><use href="#i-doc"/></svg>Export</button>
+            <button class="pill-btn dark" data-act="new-po"><svg class="ico"><use href="#i-plus"/></svg>Raise PO</button>
+          </div>
+        </div>
+
+        <div class="mini-stats" id="purchaseStats"></div>
+
+        <div class="sales-grid">
+          <div class="list-card">
+            <div class="table-head po">
+              <span>Supplier</span><span>Status</span><span>Ships to</span><span>Value</span>
+            </div>
+            <div class="rows" id="purchaseRows"></div>
+          </div>
+          <aside class="filter-card anim" style="--i:2">
+            <div class="fmin">
+              <div class="fmin-top">
+                <div><div class="ft">From</div><div class="code sm">LON</div></div>
+                <div class="fmin-mid">All suppliers</div>
+                <div class="right"><div class="ft">To</div><div class="code sm">WH1</div></div>
+              </div>
+              <div class="fmap"><div class="map-dots"></div>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="trail" d="M33 42 Q 52 16 70 52"/></svg>
+                <span class="map-pin p1 small"></span><span class="map-pin p2 small"></span>
+                <span class="map-lab l1">Supplier</span><span class="map-lab l2">WH-01</span>
+              </div>
+            </div>
+            <div class="chips">
+              <button class="chip on">Approved <b>8</b></button>
+              <button class="chip">Received <b>4</b></button>
+              <button class="chip">Pending <b>2</b></button>
+            </div>
+            <div class="range">
+              <div class="range-top"><span>Value</span><span class="range-val">Rs 50k — Rs 900k</span></div>
+              <div class="range-track static"><div class="range-fill" style="left:8%;right:26%"></div><span class="handle" style="left:8%"></span><span class="handle" style="left:74%"></span></div>
+              <div class="range-bounds"><span>Rs 50k</span><span>Rs 900k</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== INVENTORY ===================== -->
+      <section class="view" data-view="inventory">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title">Inventory</h1>
+            <p class="page-sub">1,284 SKUs · 2 warehouses · 7 items below reorder level</p>
+          </div>
+          <div class="head-actions">
+            <button class="pill-btn ghost" data-act="transfer"><svg class="ico"><use href="#i-truck"/></svg>Transfer</button>
+            <button class="pill-btn dark" data-act="add-item"><svg class="ico"><use href="#i-plus"/></svg>Add item</button>
+          </div>
+        </div>
+
+        <div class="mini-stats" id="invStats"></div>
+
+        <div class="list-card">
+          <div class="table-head inv">
+            <span>Item</span><span>Warehouse</span><span>On hand</span><span>Reorder</span><span>Value</span><span>Status</span>
+          </div>
+          <div class="rows tight" id="invRows"></div>
+        </div>
+      </section>
+
+      <!-- ===================== ACCOUNTING ===================== -->
+      <section class="view" data-view="accounting">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title">Accounting</h1>
+            <p class="page-sub">Double-entry ledger · Postings open for period Dec 2026</p>
+          </div>
+          <div class="head-actions">
+            <button class="pill-btn ghost" data-act="trial"><svg class="ico"><use href="#i-reports"/></svg>Trial balance</button>
+            <button class="pill-btn dark" data-act="new-je"><svg class="ico"><use href="#i-plus"/></svg>Journal entry</button>
+          </div>
+        </div>
+
+        <div class="acc-grid">
+          <div class="list-card">
+            <div class="table-head je">
+              <span>Voucher</span><span>Account</span><span>Debit</span><span>Credit</span>
+            </div>
+            <div class="rows tight" id="jeRows"></div>
+          </div>
+
+          <div class="acc-side">
+            <article class="card dark anim" style="--i:1">
+              <div class="card-label"><svg class="ico"><use href="#i-accounting"/></svg><span>Posting balance</span></div>
+              <div class="card-val">Rs 4.82m</div>
+              <div class="card-chart" data-spark="[18,26,20,32,26,38,30,44,36,48,40,52]" data-fill="1"></div>
+              <div class="card-foot"><span>Debits = Credits</span><a href="#" data-act="ledger">Ledger</a></div>
+            </article>
+            <article class="card anim" style="--i:2">
+              <div class="card-label"><svg class="ico"><use href="#i-layers"/></svg><span>Unposted vouchers</span></div>
+              <div class="card-val"><span data-count="6">0</span></div>
+              <div class="card-foot"><span>4 auto-generated</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== REPORTS ===================== -->
+      <section class="view" data-view="reports">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title">Consolidated reports</h1>
+            <p class="page-sub">Sales · Purchase · Inventory · Accounting — one view</p>
+          </div>
+          <div class="head-actions">
+            <button class="pill-btn ghost" data-act="refresh"><svg class="ico"><use href="#i-history"/></svg>Refresh</button>
+            <button class="pill-btn dark" data-act="export-pdf"><svg class="ico"><use href="#i-doc"/></svg>Export PDF</button>
+          </div>
+        </div>
+
+        <div class="mini-stats" id="reportStats"></div>
+
+        <div class="rep-grid">
+          <article class="card wide anim" style="--i:2">
+            <div class="card-label"><svg class="ico"><use href="#i-reports"/></svg><span>Revenue vs cost · FY 2026</span></div>
+            <div class="bars" data-bars="[42,58,36,64,50,72,44,68,54,78,60,84]"></div>
+            <div class="bars-x"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+          </article>
+          <article class="card anim" style="--i:3">
+            <div class="card-label"><svg class="ico"><use href="#i-coins"/></svg><span>Net profit</span></div>
+            <div class="card-val">Rs 1.24m</div>
+            <div class="card-chart" data-spark="[22,28,24,34,30,40,34,46,40,52,46,58]" data-fill="1" data-gold="1"></div>
+            <div class="card-foot"><span class="chip-up"><svg class="ico"><use href="#i-trend"/></svg>+18%</span><span>vs FY 2025</span></div>
+          </article>
+        </div>
+
+        <div class="list-card">
+          <div class="table-head mod">
+            <span>Module</span><span>Documents</span><span>Value</span><span>Share</span>
+          </div>
+          <div class="rows tight" id="modRows"></div>
+        </div>
+      </section>
+
+      <!-- ===================== SETTINGS ===================== -->
+      <section class="view" data-view="settings">
+        <div class="view-head">
+          <div>
+            <h1 class="page-title" id="setTitle">Settings</h1>
+            <p class="page-sub" id="setSub">Make Ledger yours: theme, colours, shape and motion.</p>
+          </div>
+          <div class="head-actions">
+            <div class="seg small" data-seg="settings" id="setTabs">
+              <button class="seg-item active" data-tab="profile">Profile</button>
+              <button class="seg-item" data-tab="company">Company</button>
+              <button class="seg-item" data-tab="appearance">Appearance</button>
+              <button class="seg-item" data-tab="notifications">Notifications</button>
+              <button class="seg-item" data-tab="help">Help</button>
+              <button class="seg-item" data-tab="data">Data</button>
+              <span class="seg-pill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="set-grid">
+
+          <!-- ============ PROFILE ============ -->
+          <article class="panel anim" style="--i:1" data-panel="profile">
+            <div class="panel-head">
+              <h2>Your details</h2>
+              <p>Used on every invoice, voucher and printed document.</p>
+            </div>
+            <form class="fo-grid" id="profileForm">
+              <label class="fo-field span2"><span>Full name</span><input class="fo-input" name="name" value="Muhammad Haroon" autocomplete="off"></label>
+              <label class="fo-field"><span>Email</span><input class="fo-input" name="email" value="haroon@ledgererp.app" autocomplete="off"></label>
+              <label class="fo-field"><span>Phone</span><input class="fo-input" name="phone" value="+92 300 900 4418" autocomplete="off"></label>
+              <label class="fo-field"><span>Home warehouse</span>
+                <select class="fo-input fo-select" name="wh">
+                  <option>Lahore · WH-01</option><option>Karachi · WH-02</option><option>Faisalabad · WH-03</option><option>Islamabad · WH-04</option>
+                </select>
+              </label>
+              <label class="fo-field"><span>Currency</span>
+                <select class="fo-input fo-select" name="currency">
+                  <option>PKR — ₨</option><option>USD — $</option><option>GBP — £</option><option>AED — د.إ</option>
+                </select>
+              </label>
+            </form>
+            <div class="fo-actions">
+              <button class="btn-text" data-act="undo-profile">Undo changes</button>
+              <button class="pill-btn gold sm" data-act="save-profile">Save profile</button>
+            </div>
+          </article>
+
+          <aside class="preview-card anim" style="--i:2" data-panel="profile">
+            <div class="panel-head"><h2>Preview</h2><p>How you appear to the team</p></div>
+            <div class="pv-user">
+              <div class="avatar sm2"><img src="{{AVATAR}}" alt=""></div>
+              <div>
+                <b id="pvName">Muhammad Haroon</b>
+                <span id="pvMail">haroon@ledgererp.app</span>
+              </div>
+            </div>
+            <div class="pv-chips">
+              <span class="pv-chip gold">Admin · 97%</span>
+              <span class="pv-chip mint">WH-01</span>
+            </div>
+            <div class="pv-rule"></div>
+            <div class="pv-meta"><span>Role</span><b>Owner / Admin</b></div>
+            <div class="pv-meta"><span>Modules</span><b>Sales · Purchase · Accounting</b></div>
+            <div class="pv-meta"><span>Last login</span><b>Today, 09:41</b></div>
+          </aside>
+
+          <!-- ============ COMPANY ============ -->
+          <article class="panel anim" style="--i:1" data-panel="company" hidden>
+            <div class="panel-head">
+              <h2>Company</h2>
+              <p>Shown on invoices, purchase orders and tax reports.</p>
+            </div>
+            <form class="fo-grid" id="companyForm">
+              <label class="fo-field span2"><span>Legal name</span><input class="fo-input" name="legal" value="Ledger Trading (Pvt) Ltd"></label>
+              <label class="fo-field"><span>NTN</span><input class="fo-input" name="ntn" value="4210-8829-1"></label>
+              <label class="fo-field"><span>STRN</span><input class="fo-input" name="strn" value="17-00-9902-114-55"></label>
+              <label class="fo-field span2"><span>Address</span><input class="fo-input" name="addr" value="Plot 44, Gulberg III, Lahore"></label>
+              <label class="fo-field"><span>Fiscal year starts</span>
+                <select class="fo-input fo-select" name="fy"><option>July</option><option>January</option><option>April</option></select>
+              </label>
+              <label class="fo-field"><span>Base currency</span>
+                <select class="fo-input fo-select" name="cur"><option>PKR — ₨</option><option>USD — $</option></select>
+              </label>
+            </form>
+            <div class="fo-actions">
+              <button class="btn-text" data-act="undo-company">Undo changes</button>
+              <button class="pill-btn gold sm" data-act="save-company">Save company</button>
+            </div>
+          </article>
+
+          <aside class="preview-card anim" style="--i:2" data-panel="company" hidden>
+            <div class="panel-head"><h2>Letterhead</h2><p>Built from the live company tokens</p></div>
+            <div class="pv-doc">
+              <div class="pv-doc-top"><b>LEDGER</b><span>ERP Lite</span></div>
+              <div class="pv-doc-row"><span>Invoice</span><b>INV-8821</b></div>
+              <div class="pv-doc-row"><span>Party</span><b>Sunrise Traders</b></div>
+              <div class="pv-doc-row"><span>NTN</span><b>4210-8829-1</b></div>
+              <div class="pv-doc-total"><span>Total</span><b>Rs 764,000</b></div>
+            </div>
+            <div class="pv-actions">
+              <button class="pill-btn gold sm" data-act="print">Print preview</button>
+            </div>
+          </aside>
+
+          <!-- ============ APPEARANCE ============ -->
+          <article class="panel anim" style="--i:1" data-panel="appearance" hidden>
+            <div class="panel-head">
+              <h2>Appearance</h2>
+              <p>Changes apply straight away and are kept on this device.</p>
+            </div>
+
+            <div class="set-row">
+              <div class="set-label"><b>Theme</b><span>System follows your device</span></div>
+              <div class="seg small" data-seg="theme" id="themeSeg">
+                <button class="seg-item active">Light</button>
+                <button class="seg-item">Dark</button>
+                <button class="seg-item">System</button>
+                <span class="seg-pill"></span>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <div class="set-label"><b>Palette</b><span>Primary, secondary and tint together</span></div>
+              <div class="swatches" id="palettes">
+                <button class="swatch active" data-pal="brass"><i style="--a:#d5a42c;--b:#405b53"></i>Brass &amp; Pine</button>
+                <button class="swatch" data-pal="harbour"><i style="--a:#3d7fa8;--b:#20415c"></i>Harbour</button>
+                <button class="swatch" data-pal="terracotta"><i style="--a:#c2683f;--b:#5a3a2e"></i>Terracotta</button>
+                <button class="swatch" data-pal="runway"><i style="--a:#d1495b;--b:#2f2b3a"></i>Runway</button>
+                <button class="swatch" data-pal="lagoon"><i style="--a:#2fa79b;--b:#1f4b4a"></i>Lagoon</button>
+              </div>
+            </div>
+
+            <div class="set-2col">
+              <div class="set-row tight">
+                <div class="set-label"><b>Primary</b><span>Buttons, active icons, focus ring</span></div>
+                <div class="token"><code id="cPrimary">#d5a42c</code><i class="dot" style="background:#d5a42c"></i></div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Secondary</b><span>Sidebar, route panel, selected tabs</span></div>
+                <div class="token"><code id="cSecondary">#405b53</code><i class="dot" style="background:#405b53"></i></div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Tint</b><span>The page hue, kept soft so text stays readable</span></div>
+                <div class="token"><code id="cTint">#e1ebe5</code><i class="dot" style="background:#e1ebe5"></i></div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Text size</b><span>Every label and figure</span></div>
+                <div class="seg tiny" data-seg="textsize" id="textSeg">
+                  <button class="seg-item">S</button><button class="seg-item active">M</button><button class="seg-item">L</button><button class="seg-item">XL</button>
+                  <span class="seg-pill"></span>
+                </div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Glow</b><span>A soft light on the main button</span></div>
+                <div class="inline-slider">
+                  <input type="range" id="glowRange" min="0" max="100" value="55">
+                  <b id="glowVal">55%</b>
+                </div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Heading font</b><span>Titles and big figures only</span></div>
+                <div class="seg tiny" data-seg="font" id="fontSeg">
+                  <button class="seg-item active">Urbanist</button><button class="seg-item">Oswald</button>
+                  <span class="seg-pill"></span>
+                </div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Style</b><span>Glass lets the page show through</span></div>
+                <div class="seg tiny" data-seg="style" id="styleSeg">
+                  <button class="seg-item active">Solid</button><button class="seg-item">Glass</button>
+                  <span class="seg-pill"></span>
+                </div>
+              </div>
+              <div class="set-row tight">
+                <div class="set-label"><b>Roundness</b><span>Cards, inputs and pills</span></div>
+                <div class="inline-slider">
+                  <input type="range" id="roundRange" min="4" max="34" value="20">
+                  <b id="roundVal">20px</b>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="preview-card anim" style="--i:2" data-panel="appearance" hidden>
+            <div class="panel-head"><h2>Preview</h2><p>Built from the live tokens</p></div>
+            <div class="pv-route"><span>LHE</span><svg class="ico"><use href="#i-arrow"/></svg><span>KHI</span></div>
+            <div class="pv-chips">
+              <span class="pv-chip gold">Voucher SO-1042</span>
+              <span class="pv-chip mint">Posted on time</span>
+            </div>
+            <div class="pv-search"><svg class="ico"><use href="#i-search"/></svg>Search an account</div>
+            <div class="pv-bars">
+              <i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i>
+              <i class="hi" style="height:76%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:48%"></i>
+            </div>
+            <div class="pv-actions">
+              <button class="pill-btn gold sm" data-act="post-entry">Post entry</button>
+              <button class="pill-btn dark sm" data-act="filter">Filter</button>
+            </div>
+          </aside>
+
+          <!-- ============ NOTIFICATIONS ============ -->
+          <article class="panel anim" style="--i:1" data-panel="notifications" hidden>
+            <div class="panel-head">
+              <h2>Notifications</h2>
+              <p>Pick what reaches you — everything else stays in the bell menu.</p>
+            </div>
+            <div id="notifPrefs">
+              <div class="set-row"><div class="set-label"><b>Invoice approved</b><span>When a sales invoice crosses its approval step</span></div><button class="toggle on" data-toggle="approved"><i></i></button></div>
+              <div class="set-row"><div class="set-label"><b>Payment received</b><span>Bank receipt matched against a customer invoice</span></div><button class="toggle on" data-toggle="payment"><i></i></button></div>
+              <div class="set-row"><div class="set-label"><b>Low stock</b><span>Item falls below its reorder level</span></div><button class="toggle on" data-toggle="lowstock"><i></i></button></div>
+              <div class="set-row"><div class="set-label"><b>Overdue receivables</b><span>Daily digest of invoices past due date</span></div><button class="toggle" data-toggle="overdue"><i></i></button></div>
+              <div class="set-row"><div class="set-label"><b>Weekly summary</b><span>Consolidated report every Monday, 08:00</span></div><button class="toggle on" data-toggle="weekly"><i></i></button></div>
+            </div>
+          </article>
+
+          <aside class="preview-card anim" style="--i:2" data-panel="notifications" hidden>
+            <div class="panel-head"><h2>Inbox preview</h2><p>What an alert looks like</p></div>
+            <div class="notif-demo">
+              <div class="nd-ico"><svg class="ico"><use href="#i-alert"/></svg></div>
+              <div><b>Kraft Board 300gsm is below reorder</b><span>210 on hand · reorder level 500</span></div>
+            </div>
+            <div class="notif-demo">
+              <div class="nd-ico gold"><svg class="ico"><use href="#i-coins"/></svg></div>
+              <div><b>Rs 486,000 received</b><span>Northvale Mills · Meezan 0021</span></div>
+            </div>
+            <div class="notif-demo">
+              <div class="nd-ico"><svg class="ico"><use href="#i-truck"/></svg></div>
+              <div><b>PO-2207 shipped</b><span>Gulf Paper Co. · arrives 14 Dec</span></div>
+            </div>
+          </aside>
+
+          <!-- ============ HELP ============ -->
+          <article class="panel anim" style="--i:1" data-panel="help" hidden>
+            <div class="panel-head">
+              <h2>Answers</h2>
+              <p>Search first — most questions are one line.</p>
+            </div>
+            <div class="fo-field" style="margin-bottom:6px">
+              <input class="fo-input" id="helpSearch" placeholder="Search help — try “invoice”, “stock”, “roles”">
+            </div>
+            <div class="flow" id="flowCard">
+              <div class="flow-head"><b>How an order runs end to end</b><span>8 steps · tap any step</span></div>
+              <ol class="flow-list">
+                <li><button class="flow-step" data-act="roles"><i>1</i><span>User logs in; RBAC checks permissions</span></button></li>
+                <li><button class="flow-step" data-act="module-Sales"><i>2</i><span>Sales order created for a customer</span></button></li>
+                <li><button class="flow-step" data-act="module-Inventory"><i>3</i><span>Inventory reduced automatically</span></button></li>
+                <li><button class="flow-step" data-act="module-Purchase"><i>4</i><span>Purchase order raised for low stock</span></button></li>
+                <li><button class="flow-step" data-act="module-Inventory"><i>5</i><span>Goods received; stock increased</span></button></li>
+                <li><button class="flow-step" data-act="module-Accounting"><i>6</i><span>Accounting entries posted</span></button></li>
+                <li><button class="flow-step" data-act="module-Reports"><i>7</i><span>Redis caches frequent report data</span></button></li>
+                <li><button class="flow-step" data-act="module-Reports"><i>8</i><span>Consolidated reports generated</span></button></li>
+              </ol>
+            </div>
+            <div class="faq" id="faqList">
+              <details class="faq-item" open><summary>How does a sales order become an invoice?</summary><p>Sales → open the order → “Convert to invoice”. Stock is reduced, the accounting entry posts to Trade Receivables and the invoice is queued for approval if it is above Rs 500,000.</p></details>
+              <details class="faq-item"><summary>Why is an item showing “Low” in inventory?</summary><p>On-hand quantity dropped below its reorder level. Raise a purchase order straight from the row, or run Inventory → Transfer to move stock from another warehouse.</p></details>
+              <details class="faq-item"><summary>What can each role do?</summary><p>Admin sees everything. Sales handles customers and invoices. Purchase handles suppliers, POs and receipts. Accountant posts vouchers, closes periods and exports reports.</p></details>
+              <details class="faq-item"><summary>How is the dashboard cached?</summary><p>Consolidated figures are cached in Redis for 60 seconds; any posting invalidates the key so reports stay current.</p></details>
+              <details class="faq-item"><summary>Can I change the currency after posting?</summary><p>No — currency is locked once a document is posted. Create a new document in the target currency instead.</p></details>
+            </div>
+            <div class="fo-actions">
+              <button class="btn-text" data-act="help-docs">Open documentation</button>
+              <button class="pill-btn gold sm" data-act="help-ticket">Contact support</button>
+            </div>
+          </article>
+
+          <aside class="preview-card anim" style="--i:2" data-panel="help" hidden>
+            <div class="panel-head"><h2>Talk to us</h2><p>Average reply time 14 minutes</p></div>
+            <div class="help-card">
+              <div class="nd-ico"><svg class="ico"><use href="#i-doc"/></svg></div>
+              <div><b>support@ledgererp.app</b><span>Email · 24/7</span></div>
+            </div>
+            <div class="help-card">
+              <div class="nd-ico gold"><svg class="ico"><use href="#i-bell"/></svg></div>
+              <div><b>+92 42 111 552 900</b><span>Phone · Mon–Sat, 9am–7pm</span></div>
+            </div>
+            <div class="help-card">
+              <div class="nd-ico"><svg class="ico"><use href="#i-user"/></svg></div>
+              <div><b>Book a walkthrough</b><span>30 minutes with onboarding</span></div>
+            </div>
+          </aside>
+
+          <!-- ============ DATA ============ -->
+          <article class="panel anim" style="--i:1" data-panel="data" hidden>
+            <div class="panel-head">
+              <h2>Your data</h2>
+              <p>Everything lives in MongoDB; exports are plain CSV.</p>
+            </div>
+            <div class="set-row"><div class="set-label"><b>Documents</b><span>Sales, purchase, inventory and accounting</span></div><div class="token"><code>1,284 invoices · 412 bills</code></div></div>
+            <div class="set-row"><div class="set-label"><b>Storage used</b><span>Attachments and audit trail</span></div><div class="token"><code id="storageVal">248 MB of 2 GB</code></div></div>
+            <div class="set-row"><div class="set-label"><b>Last backup</b><span>Automatic, daily 02:00 PKT</span></div><div class="token"><code>Today, 02:00</code></div></div>
+            <div class="set-row"><div class="set-label"><b>Audit trail</b><span>Every posting keeps who, when and what</span></div><button class="toggle on" data-toggle="audit"><i></i></button></div>
+            <div class="fo-actions">
+              <button class="btn-text" data-act="reset-data">Reset demo data</button>
+              <button class="pill-btn dark sm" data-act="export-csv">Export CSV</button>
+              <button class="pill-btn gold sm" data-act="backup">Run backup</button>
+            </div>
+          </article>
+
+          <aside class="preview-card anim" style="--i:2" data-panel="data" hidden>
+            <div class="panel-head"><h2>Storage</h2><p>This workspace</p></div>
+            <div class="storage-ring"><b>12%</b></div>
+            <div class="pv-meta"><span>Documents</span><b>1,696</b></div>
+            <div class="pv-meta"><span>Users</span><b>4</b></div>
+            <div class="pv-meta"><span>Redis cache</span><b>60s TTL</b></div>
+            <div class="pv-actions"><button class="pill-btn gold sm" data-act="backup">Backup now</button></div>
+          </aside>
+
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="app-foot">
+      <span>Ledger ERP Lite · Sales · Purchase · Inventory · Accounting</span>
+      <span>MongoDB · Express · React · Node · Redis</span>
+    </footer>
+  </main>
+</div>
+
+<div class="liquid-layer" id="liquidLayer" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>{{JS}}</script>
+</body>
+</html>

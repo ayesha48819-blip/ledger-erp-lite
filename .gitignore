@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# test artefacts / screenshots
+_dev/shots/
+shots/
+*.png.tmp
+test-results/
+playwright-report/
+
+# build output copies
+*.zip
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.*

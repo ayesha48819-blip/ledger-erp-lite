@@ -1,0 +1,38 @@
+{
+  "name": "ledger-erp-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular ERP for SMBs - sales, purchase, inventory, accounting, RBAC and consolidated reports (Project 5 of 13 | MERN Stack | Ledger Family)",
+  "author": "Muhammad Haroon",
+  "license": "MIT",
+  "keywords": [
+    "erp",
+    "mern",
+    "inventory",
+    "accounting",
+    "rbac",
+    "redis"
+  ],
+  "main": "index.html",
+  "files": [
+    "index.html",
+    "src/",
+    "assets/",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "build": "node -e \"console.log('static site - nothing to build')\"",
+    "build:html": "node scripts/py.mjs build.py",
+    "test": "node scripts/py.mjs _dev/check.py && node scripts/py.mjs _dev/test_all.py",
+    "test:fuzz": "node scripts/py.mjs _dev/fuzz.py",
+    "test:all": "npm test && npm run test:fuzz",
+    "test:install": "npm i -D playwright && npx playwright install chromium",
+    "zip": "node scripts/py.mjs scripts/zip.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,5 @@
+_dev/
+shots/
+*.zip
+node_modules/
+.git/
